@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Tema do Connect Raras 2027 (Proposta de Identidade Visual) */
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Cores principais */
+  --color-rosa: #dd77aa;
+  --color-azul: #5782e3;
+  --color-ciano: #8ed4e6;
+
+  /* Cores secundarias */
+  --color-verde: #78de78;
+  --color-roxo: #b778de;
+  --color-amarelo: #fec549;
+
+  /* Cor de texto (nao faz parte da identidade, escolhida para dar contraste) */
+  --color-tinta: #2d2a4a;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-tinta antialiased;
+  }
+}
