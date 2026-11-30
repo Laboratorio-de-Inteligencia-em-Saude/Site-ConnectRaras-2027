@@ -18,6 +18,7 @@
   },
   "ui": {
     "changeLanguage": "Change language",
-    "toggleTheme": "Toggle light/dark theme"
+    "toggleTheme": "Toggle light/dark theme",
+    "openMenu": "Open or close the menu"
   }
 }

@@ -18,6 +18,7 @@
   },
   "ui": {
     "changeLanguage": "Mudar idioma",
-    "toggleTheme": "Alternar tema claro/escuro"
+    "toggleTheme": "Alternar tema claro/escuro",
+    "openMenu": "Abrir ou fechar o menu"
   }
 }
