@@ -1,36 +1,22 @@
 ---
-import Layout from "../layouts/Layout.astro";
-
-const cores = [
-  { nome: "rosa", classe: "bg-rosa" },
-  { nome: "azul", classe: "bg-azul" },
-  { nome: "ciano", classe: "bg-ciano" },
-  { nome: "verde", classe: "bg-verde" },
-  { nome: "roxo", classe: "bg-roxo" },
-  { nome: "amarelo", classe: "bg-amarelo" },
-];
+// Pagina da raiz (/): escolhe /pt/ ou /en/ pelo idioma do navegador
 ---
 
-<Layout>
-  <main class="min-h-screen bg-linear-to-b from-ciano/30 via-white to-roxo/20 px-6 py-16">
-    <div class="mx-auto max-w-3xl text-center">
-      <p class="font-light tracking-[0.4em] text-verde">CONGRESSO</p>
-      <h1 class="bg-linear-to-r from-rosa via-roxo to-azul bg-clip-text text-6xl font-extrabold text-transparent md:text-8xl">
-        CONNECT RARAS
-      </h1>
-      <p class="mt-4 font-light tracking-[0.3em]">2027</p>
-      <p class="mt-6 text-lg">
-        Conectando saberes: inovação, pesquisa e cuidado multiprofissional
-      </p>
-
-      <div class="mt-12 grid grid-cols-3 gap-4 md:grid-cols-6">
-        {cores.map((cor) => (
-          <div class="text-sm">
-            <div class={`${cor.classe} h-16 rounded-xl`}></div>
-            <span>{cor.nome}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </main>
-</Layout>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connect Raras 2027</title>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/pt/" />
+    </noscript>
+    <script is:inline>
+      var idioma = (navigator.language || "pt").toLowerCase();
+      location.replace(idioma.indexOf("pt") === 0 ? "/pt/" : "/en/");
+    </script>
+  </head>
+  <body>
+    <p><a href="/pt/">Português</a> · <a href="/en/">English</a></p>
+  </body>
+</html>

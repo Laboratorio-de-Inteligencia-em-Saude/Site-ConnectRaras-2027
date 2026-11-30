@@ -1,0 +1,51 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { languages, useTranslations, type Lang } from "../../i18n";
+
+// Diz ao Astro quais paginas gerar: uma para cada idioma
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+
+const cores = [
+  { nome: "rosa", classe: "bg-rosa" },
+  { nome: "azul", classe: "bg-azul" },
+  { nome: "ciano", classe: "bg-ciano" },
+  { nome: "verde", classe: "bg-verde" },
+  { nome: "roxo", classe: "bg-roxo" },
+  { nome: "amarelo", classe: "bg-amarelo" },
+];
+---
+
+<Layout lang={lang}>
+  <main class="min-h-screen bg-linear-to-b from-ciano/30 via-white to-roxo/20 px-6 py-16">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="font-light tracking-[0.4em] text-verde">{t("hero.eyebrow")}</p>
+      <h1 class="bg-linear-to-r from-rosa via-roxo to-azul bg-clip-text text-6xl font-extrabold text-transparent md:text-8xl">
+        {t("hero.title")}
+      </h1>
+      <p class="mt-4 font-light tracking-[0.3em]">{t("hero.year")}</p>
+      <p class="mt-6 text-lg">{t("hero.tagline")}</p>
+
+      <nav class="mt-8 flex flex-wrap justify-center gap-6 text-sm font-semibold">
+        <span>{t("nav.home")}</span>
+        <span>{t("nav.about")}</span>
+        <span>{t("nav.program")}</span>
+        <span>{t("nav.gallery")}</span>
+        <span>{t("nav.social")}</span>
+      </nav>
+
+      <div class="mt-12 grid grid-cols-3 gap-4 md:grid-cols-6">
+        {cores.map((cor) => (
+          <div class="text-sm">
+            <div class={`${cor.classe} h-16 rounded-xl`}></div>
+            <span>{cor.nome}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>

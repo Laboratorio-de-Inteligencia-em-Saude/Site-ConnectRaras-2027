@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "Connect Raras 2027",
+    "description": "Congresso Connect Raras 2027: conectando saberes, inovação, pesquisa e cuidado multiprofissional."
+  },
+  "nav": {
+    "home": "Início",
+    "about": "Sobre",
+    "program": "Programação",
+    "gallery": "Galeria",
+    "social": "Redes"
+  },
+  "hero": {
+    "eyebrow": "CONGRESSO",
+    "title": "CONNECT RARAS",
+    "year": "2027",
+    "tagline": "Conectando saberes: inovação, pesquisa e cuidado multiprofissional"
+  },
+  "ui": {
+    "changeLanguage": "Mudar idioma",
+    "toggleTheme": "Alternar tema claro/escuro"
+  }
+}

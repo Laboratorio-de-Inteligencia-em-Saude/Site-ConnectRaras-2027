@@ -1,27 +1,29 @@
 ---
 import "../styles/global.css";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import { useTranslations, type Lang } from "../i18n";
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
 }
 
-const {
-  title = "Connect Raras 2027",
-  description = "Congresso Connect Raras 2027: conectando saberes, inovação, pesquisa e cuidado multiprofissional.",
-} = Astro.props;
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={lang === "pt" ? "pt-BR" : "en"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? t("meta.description")} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <title>{title ?? t("meta.title")}</title>
   </head>
   <body>
     <slot />
+    <LanguageSwitcher lang={lang} />
   </body>
 </html>
