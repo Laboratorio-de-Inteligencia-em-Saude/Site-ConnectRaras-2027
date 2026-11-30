@@ -5,6 +5,27 @@
 	</p>
 </footer>
 
+<!-- Botoes flutuantes (canto inferior direito) -->
+<div class="fixed right-4 bottom-4 z-50 flex items-center gap-3">
+	<button
+		type="button"
+		data-theme-toggle
+		aria-label="Alternar tema claro/escuro"
+		title="Alternar tema claro/escuro"
+		class="flex h-11 w-11 items-center justify-center rounded-full bg-superficie/90 text-tinta shadow-lg ring-1 ring-roxo/30 backdrop-blur transition hover:scale-105 hover:ring-roxo"
+	>
+		<!-- Lua: aparece no tema claro -->
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 dark:hidden" aria-hidden="true">
+			<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+		</svg>
+		<!-- Sol: aparece no tema escuro -->
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden h-5 w-5 dark:block" aria-hidden="true">
+			<circle cx="12" cy="12" r="4"></circle>
+			<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+		</svg>
+	</button>
+</div>
+
 <?php wp_footer(); ?>
 </body>
 </html>

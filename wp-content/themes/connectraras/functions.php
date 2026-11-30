@@ -29,14 +29,29 @@ function cr_setup() {
 add_action( 'after_setup_theme', 'cr_setup' );
 
 /**
- * Carrega o CSS gerado pelo Tailwind.
+ * Carrega o CSS (gerado pelo Tailwind) e o JavaScript do tema.
  * O filemtime faz o navegador pegar a versao nova sempre que o arquivo muda.
  */
 function cr_enqueue_assets() {
-	$caminho = get_theme_file_path( 'assets/css/app.css' );
-	$versao  = file_exists( $caminho ) ? filemtime( $caminho ) : CR_VERSION;
+	$css = get_theme_file_path( 'assets/css/app.css' );
+	wp_enqueue_style(
+		'connectraras',
+		get_theme_file_uri( 'assets/css/app.css' ),
+		array(),
+		file_exists( $css ) ? filemtime( $css ) : CR_VERSION
+	);
 
-	wp_enqueue_style( 'connectraras', get_theme_file_uri( 'assets/css/app.css' ), array(), $versao );
+	$js = get_theme_file_path( 'assets/js/theme.js' );
+	wp_enqueue_script(
+		'connectraras-theme',
+		get_theme_file_uri( 'assets/js/theme.js' ),
+		array(),
+		file_exists( $js ) ? filemtime( $js ) : CR_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'cr_enqueue_assets' );
 
