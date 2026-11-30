@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 import { useTranslations, type Lang } from "../i18n";
 
 interface Props {
@@ -21,9 +22,24 @@ const t = useTranslations(lang);
     <meta name="description" content={description ?? t("meta.description")} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title ?? t("meta.title")}</title>
+    <script is:inline>
+      // Aplica o tema antes da pagina aparecer (evita o "pisca" branco)
+      (function () {
+        try {
+          var salvo = localStorage.getItem("tema");
+          var escuro = salvo
+            ? salvo === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", escuro);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <slot />
-    <LanguageSwitcher lang={lang} />
+    <div class="fixed right-4 bottom-4 z-50 flex items-center gap-3">
+      <ThemeToggle lang={lang} />
+      <LanguageSwitcher lang={lang} />
+    </div>
   </body>
 </html>
