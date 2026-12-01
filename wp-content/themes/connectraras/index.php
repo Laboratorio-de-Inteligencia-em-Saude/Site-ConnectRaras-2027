@@ -42,8 +42,8 @@ $desenhar_cartao = static function ( $cartao ) {
 	<?php
 };
 ?>
-
-<main id="inicio" class="relative min-h-screen overflow-hidden bg-linear-to-b from-ciano/30 via-fundo to-roxo/20 px-6 pt-28 pb-16 dark:from-azul/30 dark:to-roxo/30">
+<main>
+<section id="inicio" class="relative min-h-screen overflow-hidden bg-linear-to-b from-ciano/30 via-fundo to-roxo/20 px-6 pt-28 pb-16 dark:from-azul/30 dark:to-roxo/30">
 	<!-- Bolhas decorativas (como no flyer) -->
 	<div aria-hidden="true" class="pointer-events-none absolute -top-10 -left-10 h-64 w-64 rounded-full bg-ciano/30 blur-3xl"></div>
 	<div aria-hidden="true" class="pointer-events-none absolute top-1/3 -right-16 h-72 w-72 rounded-full bg-rosa/20 blur-3xl"></div>
@@ -118,6 +118,9 @@ $desenhar_cartao = static function ( $cartao ) {
 			<?php endforeach; ?>
 		</div>
 	</div>
+</section>
+
+<?php get_template_part( 'template-parts/parceiros' ); ?>
 </main>
 
 <?php

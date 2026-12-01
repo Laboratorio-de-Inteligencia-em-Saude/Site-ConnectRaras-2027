@@ -36,5 +36,10 @@ return array(
 		'Mudar idioma' => 'Change language',
 		'Laboratório de Inteligência em Saúde' => 'Health Intelligence Laboratory',
         '1º' => '1st',
+		'Iniciativa e apoio' => 'Initiative and support',
+		'Iniciativa' => 'Initiative',
+		'Apoio' => 'Support',
+		'Parceiros' => 'Partners',
+		'Em breve, os parceiros do congresso serão divulgados aqui.' => 'Soon, the congress partners will be announced here.',
 	),
 );

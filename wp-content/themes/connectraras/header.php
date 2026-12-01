@@ -7,7 +7,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-
+<?php $link_inscricao = cr_config( 'inscricao_url', '#inscricao' ); ?>
 <!-- Faixa fina do topo -->
 <div class="bg-[#14122b] px-6 py-2 text-xs text-white/90">
 	<div class="mx-auto flex max-w-6xl items-center justify-between gap-4">
@@ -46,10 +46,10 @@
 			<div class="flex items-center gap-3">
 				<!-- Botao de acao -->
 				<a
-					href="<?php echo esc_url( home_url( '/#submeter' ) ); ?>"
+					href="<?php echo esc_url( $link_inscricao ); ?>"
 					class="hidden rounded-full bg-azul px-5 py-2 text-sm font-semibold text-white shadow transition hover:bg-roxo md:inline-block"
 				>
-					<?php cr_e( 'Enviar pôster' ); ?>
+					<?php cr_e( 'Inscrição' ); ?>
 				</a>
 
 				<!-- Botao hamburguer (celular) -->
@@ -84,10 +84,10 @@
 			);
 			?>
 			<a
-				href="<?php echo esc_url( home_url( '/#submeter' ) ); ?>"
+				href="<?php echo esc_url( $link_inscricao ); ?>"
 				class="mt-5 block rounded-full bg-azul px-5 py-2.5 text-center text-sm font-semibold text-white shadow transition hover:bg-roxo"
 			>
-				<?php cr_e( 'Enviar pôster' ); ?>
+				<?php cr_e( 'Inscrição' ); ?>
 			</a>
 		</nav>
 	</div>

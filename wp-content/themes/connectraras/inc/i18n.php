@@ -37,6 +37,11 @@ function cr_strings() {
 		'Mudar idioma',
 		'Laboratório de Inteligência em Saúde',
         '1º',
+		'Iniciativa e apoio',
+		'Iniciativa',
+		'Apoio',
+		'Parceiros',
+		'Em breve, os parceiros do congresso serão divulgados aqui.',
 	);
 }
 
