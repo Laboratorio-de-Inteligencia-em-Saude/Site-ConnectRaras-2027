@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'CR_VERSION', '0.1.0' );
 
+require_once get_theme_file_path( 'inc/i18n.php' );
+
 /**
  * Recursos do WordPress que o tema usa.
  */
