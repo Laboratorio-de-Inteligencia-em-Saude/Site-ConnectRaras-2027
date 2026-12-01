@@ -1,6 +1,6 @@
 <?php
 /**
- * Tela "Ordenar" (arrastar e soltar) para Parceiros e Projetos.
+ * Tela "Ordenar" (arrastar e soltar) para Parceiros, Projetos e Palestrantes.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -8,15 +8,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Cria o submenu "Ordenar" em Parceiros e em Projetos.
+ * Tipos que tem a tela "Ordenar" (slug => nome no plural).
+ */
+function crc_tipos_ordenaveis() {
+	return array(
+		'parceiro'    => 'parceiros',
+		'projeto'     => 'projetos',
+		'palestrante' => 'palestrantes',
+	);
+}
+
+/**
+ * Cria o submenu "Ordenar" em cada tipo.
  */
 function crc_ordenar_menus() {
-	$tipos = array(
-		'parceiro' => 'parceiros',
-		'projeto'  => 'projetos',
-	);
-
-	foreach ( $tipos as $tipo => $plural ) {
+	foreach ( crc_tipos_ordenaveis() as $tipo => $plural ) {
 		add_submenu_page(
 			'edit.php?post_type=' . $tipo,
 			'Ordenar ' . $plural,
@@ -77,8 +83,15 @@ add_action( 'admin_enqueue_scripts', 'crc_ordenar_scripts' );
  * Desenha a tela.
  */
 function crc_ordenar_pagina() {
-	$pagina = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-	$tipo   = ( 'crc-ordenar-parceiro' === $pagina ) ? 'parceiro' : 'projeto';
+	$pagina  = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+	$tipo    = str_replace( 'crc-ordenar-', '', $pagina );
+	$tipos   = crc_tipos_ordenaveis();
+
+	if ( ! isset( $tipos[ $tipo ] ) ) {
+		return;
+	}
+
+	$titulo = 'Ordenar ' . $tipos[ $tipo ];
 
 	if ( 'parceiro' === $tipo ) {
 		$listas = array(
@@ -86,10 +99,8 @@ function crc_ordenar_pagina() {
 			'apoio'      => 'Apoio',
 			'parceiro'   => 'Parceiros',
 		);
-		$titulo = 'Ordenar parceiros';
 	} else {
-		$listas = array( '' => 'Projetos' );
-		$titulo = 'Ordenar projetos';
+		$listas = array( '' => $tipos[ $tipo ] );
 	}
 	?>
 	<style>
@@ -159,7 +170,7 @@ function crc_salvar_ordem() {
 
 	$tipo = isset( $_POST['tipo'] ) ? sanitize_key( wp_unslash( $_POST['tipo'] ) ) : '';
 
-	if ( ! in_array( $tipo, array( 'parceiro', 'projeto' ), true ) || ! current_user_can( 'edit_others_posts' ) ) {
+	if ( ! isset( crc_tipos_ordenaveis()[ $tipo ] ) || ! current_user_can( 'edit_others_posts' ) ) {
 		wp_send_json_error( null, 403 );
 	}
 
@@ -176,4 +187,4 @@ function crc_salvar_ordem() {
 
 	wp_send_json_success();
 }
-add_action( 'wp_ajax_crc_salvar_ordem', 'crc_salvar_ordem' );
+add_action( 'wp_ajax_crc_salvar_ordem', 'crc_salvar_ordem' );   

@@ -54,6 +54,9 @@ function cr_strings() {
 		'Apoio e parceiros',
 				'Nossas iniciativas',
 		'Conhecer',
+				'Palestrantes',
+		'Em breve, os palestrantes do congresso serão divulgados aqui.',
+		'Ver perfil',
 	);
 }
 

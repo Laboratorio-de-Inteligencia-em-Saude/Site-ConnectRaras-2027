@@ -53,5 +53,8 @@ return array(
 		'Apoio e parceiros' => 'Support and partners',
 				'Nossas iniciativas' => 'Our initiatives',
 		'Conhecer' => 'Learn more',
+				'Palestrantes' => 'Speakers',
+		'Em breve, os palestrantes do congresso serão divulgados aqui.' => 'Soon, the congress speakers will be announced here.',
+		'Ver perfil' => 'View profile',
 	),
 );
