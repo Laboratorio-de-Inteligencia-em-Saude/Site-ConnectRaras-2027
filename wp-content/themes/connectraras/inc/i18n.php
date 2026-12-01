@@ -42,6 +42,18 @@ function cr_strings() {
 		'Apoio',
 		'Parceiros',
 		'Em breve, os parceiros do congresso serão divulgados aqui.',
+		'O Connect Raras em três frentes',
+		'Ações que se complementam para levar informação sobre doenças raras a toda a comunidade.',
+		'Divulgação nas redes',
+		'Durante o mês de doenças raras, publicamos reels e conteúdos informativos no Instagram.',
+		'Ação presencial',
+		'Panfletagem na praça de Ribeirão Preto e cartazes colados em unidades de saúde da cidade e da faculdade.',
+		'Congresso online e gratuito',
+		'Três dias de congresso ao vivo pelo YouTube, com participação gratuita.',
+		'Uma iniciativa de',
+		'Apoio e parceiros',
+				'Nossas iniciativas',
+		'Conhecer',
 	);
 }
 

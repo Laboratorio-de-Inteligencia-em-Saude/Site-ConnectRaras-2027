@@ -37,7 +37,7 @@ foreach ( array_keys( $grupos ) as $slug_grupo ) {
 }
 ?>
 
-<section id="parceiros" class="px-6 py-20">
+<section id="parceiros" class="scroll-mt-20 bg-linear-to-b from-fundo to-ciano/20 px-6 py-20 dark:to-azul/20">
 	<div class="mx-auto max-w-6xl text-center">
 		<h2 class="text-3xl font-extrabold md:text-4xl"><?php cr_e( 'Iniciativa e apoio' ); ?></h2>
 
