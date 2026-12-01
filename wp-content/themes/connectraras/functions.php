@@ -77,3 +77,18 @@ function cr_theme_script() {
 	<?php
 }
 add_action( 'wp_head', 'cr_theme_script', 1 );
+
+/**
+ * Estilo dos links do menu principal (o menu em si e montado no painel).
+ */
+function cr_nav_link_attrs( $atts, $item, $args ) {
+	if ( isset( $args->theme_location ) && 'principal' === $args->theme_location ) {
+		$classes = 'block border-b-2 pb-1 transition hover:text-roxo ';
+		// Item da pagina atual: sublinhado rosa; os demais, sublinhado invisivel.
+		$ativo    = $item->current && false === strpos( $item->url, '#' );
+		$classes .= $ativo ? 'border-rosa' : 'border-transparent';
+		$atts['class'] = $classes;
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'cr_nav_link_attrs', 10, 3 );

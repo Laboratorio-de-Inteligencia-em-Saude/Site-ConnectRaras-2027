@@ -18,6 +18,8 @@ function cr_strings() {
 	return array(
 		'CONGRESSO',
 		'Conectando saberes: inovação, pesquisa e cuidado multiprofissional',
+		'Sozinhos somos raros, juntos somos fortes!',
+		'Enviar pôster',
 		'Alternar tema claro/escuro',
 		'Mudar idioma',
 		'Laboratório de Inteligência em Saúde',

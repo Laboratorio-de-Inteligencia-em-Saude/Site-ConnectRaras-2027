@@ -11,7 +11,7 @@ $cores = array(
 );
 ?>
 
-<main class="min-h-screen bg-linear-to-b from-ciano/30 via-fundo to-roxo/20 px-6 py-16 dark:from-azul/30 dark:to-roxo/30">
+<main class="min-h-screen bg-linear-to-b from-ciano/30 via-fundo to-roxo/20 px-6 pt-28 pb-16 dark:from-azul/30 dark:to-roxo/30">
 	<div class="mx-auto max-w-3xl text-center">
 		<p class="font-light tracking-[0.4em] text-verde"><?php cr_e( 'CONGRESSO' ); ?></p>
 		<h1 class="bg-linear-to-r from-rosa via-roxo to-azul bg-clip-text text-6xl font-extrabold text-transparent md:text-8xl">
