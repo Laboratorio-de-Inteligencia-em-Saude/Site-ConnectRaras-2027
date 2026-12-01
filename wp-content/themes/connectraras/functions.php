@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'CR_VERSION', '0.1.0' );
 
 require_once get_theme_file_path( 'inc/i18n.php' );
+require_once get_theme_file_path( 'inc/config.php' );
 
 /**
  * Recursos do WordPress que o tema usa.
@@ -17,6 +18,15 @@ require_once get_theme_file_path( 'inc/i18n.php' );
 function cr_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+		add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 120,
+			'width'       => 360,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
 	add_theme_support(
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' )

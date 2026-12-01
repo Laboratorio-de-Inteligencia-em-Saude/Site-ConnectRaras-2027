@@ -1,0 +1,40 @@
+<?php
+/**
+ * Arquivo de idiomas do tema.
+ *
+ * Chave = texto em portugues (o mesmo usado em cr_e() / cr_t()).
+ * Valor = traducao. Para um novo idioma, acrescente um bloco com o codigo
+ * dele (ex.: 'es') e a lista de textos.
+ *
+ * O que for preenchido no painel (Languages > Translations) tem prioridade
+ * sobre este arquivo.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+return array(
+	'en' => array(
+		'Conectando saberes: inovação, pesquisa e cuidado multiprofissional' => 'Connecting knowledge: innovation, research and multiprofessional care',
+		'Sozinhos somos raros, juntos somos fortes!' => 'Alone we are rare, together we are strong!',
+		'Enviar pôster' => 'Submit poster',
+		'Congresso 100% online' => 'Congress 100% online',
+		'5, 6 e 7 de abril de 2027' => 'April 5, 6 and 7, 2027',
+		'A partir das 19h, ao vivo pelo YouTube' => 'From 7 PM (Brasília time), live on YouTube',
+		'Inscrição' => 'Register',
+		'Programação' => 'Program',
+		'Mais de 13 milhões' => 'Over 13 million',
+		'de brasileiros convivem com doenças raras' => 'Brazilians live with rare diseases',
+		'Cerca de 70%' => 'About 70%',
+		'das doenças raras afetam crianças' => 'of rare diseases affect children',
+		'+6.000' => '+6,000',
+		'doenças raras conhecidas' => 'known rare diseases',
+		'5 anos' => '5 years',
+		'é o tempo médio para o diagnóstico' => 'is the average time to diagnosis',
+		'Alternar tema claro/escuro' => 'Toggle light/dark theme',
+		'Mudar idioma' => 'Change language',
+		'Laboratório de Inteligência em Saúde' => 'Health Intelligence Laboratory',
+        '1º' => '1st',
+	),
+);

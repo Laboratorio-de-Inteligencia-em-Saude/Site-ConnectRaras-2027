@@ -3,8 +3,9 @@
  * Textos fixos do tema e funcoes de traducao.
  *
  * Para criar um texto traduzivel: inclua-o na lista de cr_strings() (em
- * portugues) e use cr_e( 'o texto' ) no template.
- * Quem traduz: painel do WordPress > Languages > Translations.
+ * portugues), acrescente a traducao em inc/translations.php e use
+ * cr_e( 'o texto' ) no template.
+ * O painel (Languages > Translations) tem prioridade sobre o arquivo.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,13 +17,26 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function cr_strings() {
 	return array(
-		'CONGRESSO',
 		'Conectando saberes: inovação, pesquisa e cuidado multiprofissional',
 		'Sozinhos somos raros, juntos somos fortes!',
 		'Enviar pôster',
+		'Congresso 100% online',
+		'5, 6 e 7 de abril de 2027',
+		'A partir das 19h, ao vivo pelo YouTube',
+		'Inscrição',
+		'Programação',
+		'Mais de 13 milhões',
+		'de brasileiros convivem com doenças raras',
+		'Cerca de 70%',
+		'das doenças raras afetam crianças',
+		'+6.000',
+		'doenças raras conhecidas',
+		'5 anos',
+		'é o tempo médio para o diagnóstico',
 		'Alternar tema claro/escuro',
 		'Mudar idioma',
 		'Laboratório de Inteligência em Saúde',
+        '1º',
 	);
 }
 
@@ -40,10 +54,34 @@ function cr_register_strings() {
 add_action( 'init', 'cr_register_strings' );
 
 /**
- * Devolve o texto no idioma atual (ou o proprio portugues se nao houver traducao).
+ * Carrega o arquivo de idiomas do tema (inc/translations.php).
+ */
+function cr_dictionary() {
+	static $dicionario = null;
+
+	if ( null === $dicionario ) {
+		$dicionario = require get_theme_file_path( 'inc/translations.php' );
+	}
+
+	return $dicionario;
+}
+
+/**
+ * Devolve o texto no idioma atual.
+ * Ordem: traducao do painel > arquivo inc/translations.php > portugues.
  */
 function cr_t( $texto ) {
-	return function_exists( 'pll__' ) ? pll__( $texto ) : $texto;
+	$traduzido = function_exists( 'pll__' ) ? pll__( $texto ) : $texto;
+
+	if ( $traduzido === $texto && function_exists( 'pll_current_language' ) ) {
+		$idioma     = pll_current_language();
+		$dicionario = cr_dictionary();
+		if ( $idioma && isset( $dicionario[ $idioma ][ $texto ] ) ) {
+			return $dicionario[ $idioma ][ $texto ];
+		}
+	}
+
+	return $traduzido;
 }
 
 /**

@@ -24,7 +24,7 @@
 				href="<?php echo esc_url( home_url( '/' ) ); ?>"
 				class="shrink-0 bg-linear-to-r from-rosa via-roxo to-azul bg-clip-text text-xl font-extrabold tracking-tight text-transparent"
 			>
-				CONNECT RARAS <span class="font-light">2027</span>
+				<?php cr_e( '1º' ); ?> CONNECT RARAS <span class="font-light">2027</span>
 			</a>
 
 			<!-- Links no centro (telas largas) -->
