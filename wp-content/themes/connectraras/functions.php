@@ -102,3 +102,22 @@ function cr_nav_link_attrs( $atts, $item, $args ) {
 	return $atts;
 }
 add_filter( 'nav_menu_link_attributes', 'cr_nav_link_attrs', 10, 3 );
+
+/**
+ * Carrega o script que destaca no menu a secao em que a pessoa esta.
+ */
+function cr_enqueue_menu_ativo() {
+	$caminho = get_template_directory() . '/assets/js/menu-ativo.js';
+
+	wp_enqueue_script(
+		'cr-menu-ativo',
+		get_template_directory_uri() . '/assets/js/menu-ativo.js',
+		array(),
+		file_exists( $caminho ) ? filemtime( $caminho ) : CR_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'cr_enqueue_menu_ativo' );
