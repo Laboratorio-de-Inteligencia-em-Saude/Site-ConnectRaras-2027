@@ -1,6 +1,7 @@
 <?php
 /**
- * Tipo de conteudo "Palestrante".
+ * Tipo de conteudo "Palestrante" (perfil: foto, instituicao, bio e links).
+ * Dia, horario e titulo da palestra ficam na Programacao (tipo "Sessao").
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -44,7 +45,7 @@ add_action( 'init', 'crc_register_palestrantes' );
 function crc_palestrante_metabox() {
 	add_meta_box(
 		'crc_palestrante_dados',
-		'Dados do palestrante',
+		'Perfil do palestrante',
 		'crc_palestrante_metabox_html',
 		'palestrante',
 		'normal',
@@ -57,44 +58,25 @@ function crc_palestrante_metabox_html( $post ) {
 	wp_nonce_field( 'crc_palestrante_salvar', 'crc_palestrante_nonce' );
 
 	$instituicao = get_post_meta( $post->ID, '_crc_instituicao', true );
-	$palestra_pt = get_post_meta( $post->ID, '_crc_palestra_pt', true );
-	$palestra_en = get_post_meta( $post->ID, '_crc_palestra_en', true );
 	$bio_pt      = get_post_meta( $post->ID, '_crc_bio_pt', true );
 	$bio_en      = get_post_meta( $post->ID, '_crc_bio_en', true );
-	$dia         = get_post_meta( $post->ID, '_crc_dia', true );
-	$horario     = get_post_meta( $post->ID, '_crc_horario', true );
-	$url         = get_post_meta( $post->ID, '_crc_url', true );
+	$linkedin    = get_post_meta( $post->ID, '_crc_linkedin', true );
+	$lattes      = get_post_meta( $post->ID, '_crc_lattes', true );
 	?>
 	<p><label for="crc_instituicao"><strong>Instituição / cargo</strong></label></p>
 	<p><input type="text" id="crc_instituicao" name="crc_instituicao" value="<?php echo esc_attr( $instituicao ); ?>" class="widefat" placeholder="Ex.: Professora, FMRP-USP"></p>
 
-	<p><label for="crc_palestra_pt"><strong>Título da palestra (português)</strong></label></p>
-	<p><input type="text" id="crc_palestra_pt" name="crc_palestra_pt" value="<?php echo esc_attr( $palestra_pt ); ?>" class="widefat"></p>
-
-	<p><label for="crc_palestra_en"><strong>Título da palestra (inglês)</strong></label></p>
-	<p><input type="text" id="crc_palestra_en" name="crc_palestra_en" value="<?php echo esc_attr( $palestra_en ); ?>" class="widefat"></p>
-
-	<p><label for="crc_bio_pt"><strong>Mini-bio (português)</strong></label></p>
+	<p><label for="crc_bio_pt"><strong>Descrição (português)</strong></label></p>
 	<p><textarea id="crc_bio_pt" name="crc_bio_pt" rows="4" class="widefat"><?php echo esc_textarea( $bio_pt ); ?></textarea></p>
 
-	<p><label for="crc_bio_en"><strong>Mini-bio (inglês)</strong></label></p>
+	<p><label for="crc_bio_en"><strong>Descrição (inglês)</strong></label></p>
 	<p><textarea id="crc_bio_en" name="crc_bio_en" rows="4" class="widefat"><?php echo esc_textarea( $bio_en ); ?></textarea></p>
 
-	<p>
-		<label for="crc_dia"><strong>Dia</strong></label>
-		<select id="crc_dia" name="crc_dia">
-			<option value="">—</option>
-			<?php foreach ( array( '5', '6', '7' ) as $opcao ) : ?>
-				<option value="<?php echo esc_attr( $opcao ); ?>" <?php selected( $dia, $opcao ); ?>><?php echo esc_html( $opcao ); ?> de abril</option>
-			<?php endforeach; ?>
-		</select>
-		&nbsp;&nbsp;
-		<label for="crc_horario"><strong>Horário</strong></label>
-		<input type="text" id="crc_horario" name="crc_horario" value="<?php echo esc_attr( $horario ); ?>" placeholder="Ex.: 19h30" size="10">
-	</p>
+	<p><label for="crc_linkedin"><strong>Link do LinkedIn</strong> (opcional, começa com https://)</label></p>
+	<p><input type="url" id="crc_linkedin" name="crc_linkedin" value="<?php echo esc_attr( $linkedin ); ?>" class="widefat" placeholder="https://www.linkedin.com/in/..."></p>
 
-	<p><label for="crc_url"><strong>Link do perfil</strong> (Lattes, LinkedIn, Instagram... começa com https://)</label></p>
-	<p><input type="url" id="crc_url" name="crc_url" value="<?php echo esc_attr( $url ); ?>" class="widefat" placeholder="https://"></p>
+	<p><label for="crc_lattes"><strong>Link do Lattes</strong> (opcional, começa com https://)</label></p>
+	<p><input type="url" id="crc_lattes" name="crc_lattes" value="<?php echo esc_attr( $lattes ); ?>" class="widefat" placeholder="http://lattes.cnpq.br/..."></p>
 	<?php
 }
 
@@ -120,19 +102,14 @@ function crc_palestrante_salvar( $post_id ) {
 	$longo = function ( $campo ) {
 		return isset( $_POST[ $campo ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $campo ] ) ) : '';
 	};
-
-	$dia = $texto( 'crc_dia' );
-	if ( ! in_array( $dia, array( '', '5', '6', '7' ), true ) ) {
-		$dia = '';
-	}
+	$link  = function ( $campo ) {
+		return isset( $_POST[ $campo ] ) ? esc_url_raw( wp_unslash( $_POST[ $campo ] ) ) : '';
+	};
 
 	update_post_meta( $post_id, '_crc_instituicao', $texto( 'crc_instituicao' ) );
-	update_post_meta( $post_id, '_crc_palestra_pt', $texto( 'crc_palestra_pt' ) );
-	update_post_meta( $post_id, '_crc_palestra_en', $texto( 'crc_palestra_en' ) );
 	update_post_meta( $post_id, '_crc_bio_pt', $longo( 'crc_bio_pt' ) );
 	update_post_meta( $post_id, '_crc_bio_en', $longo( 'crc_bio_en' ) );
-	update_post_meta( $post_id, '_crc_dia', $dia );
-	update_post_meta( $post_id, '_crc_horario', $texto( 'crc_horario' ) );
-	update_post_meta( $post_id, '_crc_url', isset( $_POST['crc_url'] ) ? esc_url_raw( wp_unslash( $_POST['crc_url'] ) ) : '' );
+	update_post_meta( $post_id, '_crc_linkedin', $link( 'crc_linkedin' ) );
+	update_post_meta( $post_id, '_crc_lattes', $link( 'crc_lattes' ) );
 }
 add_action( 'save_post_palestrante', 'crc_palestrante_salvar' );

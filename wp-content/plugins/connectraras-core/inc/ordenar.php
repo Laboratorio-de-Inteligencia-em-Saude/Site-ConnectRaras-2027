@@ -14,7 +14,6 @@ function crc_tipos_ordenaveis() {
 	return array(
 		'parceiro'    => 'parceiros',
 		'projeto'     => 'projetos',
-		'palestrante' => 'palestrantes',
 	);
 }
 

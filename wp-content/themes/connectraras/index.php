@@ -64,6 +64,7 @@ get_header();
 	</section>
 
 	<?php get_template_part( 'template-parts/sobre' ); ?>
+	<?php get_template_part( 'template-parts/programacao' ); ?>
 	<?php get_template_part( 'template-parts/palestrantes' ); ?>
 	<?php get_template_part( 'template-parts/parceiros' ); ?>
 	

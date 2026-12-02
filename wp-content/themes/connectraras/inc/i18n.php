@@ -57,6 +57,9 @@ function cr_strings() {
 				'Palestrantes',
 		'Em breve, os palestrantes do congresso serão divulgados aqui.',
 		'Ver perfil',
+				'Em breve, a programação do congresso será divulgada aqui.',
+		'A programação deste dia será divulgada em breve.',
+		'Horários de Brasília',
 	);
 }
 

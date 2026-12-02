@@ -56,5 +56,8 @@ return array(
 				'Palestrantes' => 'Speakers',
 		'Em breve, os palestrantes do congresso serão divulgados aqui.' => 'Soon, the congress speakers will be announced here.',
 		'Ver perfil' => 'View profile',
+				'Em breve, a programação do congresso será divulgada aqui.' => 'Soon, the congress program will be announced here.',
+		'A programação deste dia será divulgada em breve.' => 'This day\'s program will be announced soon.',
+		'Horários de Brasília' => 'Brasília time (UTC-3)',
 	),
 );

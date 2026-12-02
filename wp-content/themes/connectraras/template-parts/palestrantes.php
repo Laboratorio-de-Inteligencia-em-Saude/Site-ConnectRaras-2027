@@ -1,16 +1,14 @@
 <?php
 /**
- * Secao "Palestrantes": le os palestrantes cadastrados no painel.
+ * Secao "Palestrantes": perfis cadastrados no painel.
  */
 
 $palestrantes = get_posts(
 	array(
 		'post_type'   => 'palestrante',
 		'numberposts' => -1,
-		'orderby'     => array(
-			'menu_order' => 'ASC',
-			'title'      => 'ASC',
-		),
+		'orderby'     => 'title',
+		'order'       => 'ASC',
 	)
 );
 
@@ -31,26 +29,13 @@ $em_ingles = function_exists( 'pll_current_language' ) && 'en' === pll_current_l
 					<?php
 					$id          = $palestrante->ID;
 					$instituicao = get_post_meta( $id, '_crc_instituicao', true );
-					$palestra    = get_post_meta( $id, $em_ingles ? '_crc_palestra_en' : '_crc_palestra_pt', true );
 					$bio         = get_post_meta( $id, $em_ingles ? '_crc_bio_en' : '_crc_bio_pt', true );
-					$dia         = get_post_meta( $id, '_crc_dia', true );
-					$horario     = get_post_meta( $id, '_crc_horario', true );
-					$url         = get_post_meta( $id, '_crc_url', true );
+					$linkedin    = get_post_meta( $id, '_crc_linkedin', true );
+					$lattes      = get_post_meta( $id, '_crc_lattes', true );
 
 					// Se faltar o texto em ingles, usa o portugues.
-					if ( ! $palestra ) {
-						$palestra = get_post_meta( $id, '_crc_palestra_pt', true );
-					}
 					if ( ! $bio ) {
 						$bio = get_post_meta( $id, '_crc_bio_pt', true );
-					}
-
-					$quando = '';
-					if ( $dia ) {
-						$quando = $em_ingles ? 'April ' . $dia : $dia . ' de abril';
-					}
-					if ( $horario ) {
-						$quando .= ( $quando ? ' · ' : '' ) . $horario;
 					}
 
 					$foto_html = get_the_post_thumbnail(
@@ -65,6 +50,11 @@ $em_ingles = function_exists( 'pll_current_language' ) && 'en' === pll_current_l
 						$inicial   = mb_strtoupper( mb_substr( $palestrante->post_title, 0, 1 ) );
 						$foto_html = '<span class="flex h-32 w-32 items-center justify-center rounded-full bg-linear-to-br from-rosa via-roxo to-azul text-4xl font-extrabold text-white">' . esc_html( $inicial ) . '</span>';
 					}
+
+					$links = array(
+						'LinkedIn' => $linkedin,
+						'Lattes'   => $lattes,
+					);
 					?>
 					<li class="flex flex-col items-center rounded-3xl border border-roxo/15 bg-superficie p-6 text-center shadow-lg shadow-roxo/10">
 						<?php echo $foto_html; ?>
@@ -75,29 +65,25 @@ $em_ingles = function_exists( 'pll_current_language' ) && 'en' === pll_current_l
 							<p class="text-sm opacity-70"><?php echo esc_html( $instituicao ); ?></p>
 						<?php endif; ?>
 
-						<?php if ( $quando ) : ?>
-							<p class="mt-3 inline-block rounded-full bg-roxo/10 px-3 py-1 text-xs font-semibold text-roxo">
-								<?php echo esc_html( $quando ); ?>
-							</p>
-						<?php endif; ?>
-
-						<?php if ( $palestra ) : ?>
-							<p class="mt-3 font-semibold text-azul"><?php echo esc_html( $palestra ); ?></p>
-						<?php endif; ?>
-
 						<?php if ( $bio ) : ?>
-							<p class="mt-2 text-sm opacity-80"><?php echo esc_html( $bio ); ?></p>
+							<p class="mt-3 text-sm opacity-80"><?php echo esc_html( $bio ); ?></p>
 						<?php endif; ?>
 
-						<?php if ( $url ) : ?>
-							<a
-								href="<?php echo esc_url( $url ); ?>"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="mt-4 text-sm font-semibold text-azul transition hover:text-roxo"
-							>
-								<?php cr_e( 'Ver perfil' ); ?> →
-							</a>
+						<?php if ( $linkedin || $lattes ) : ?>
+							<div class="mt-4 flex flex-wrap justify-center gap-2">
+								<?php foreach ( $links as $rotulo => $endereco ) : ?>
+									<?php if ( $endereco ) : ?>
+										<a
+											href="<?php echo esc_url( $endereco ); ?>"
+											target="_blank"
+											rel="noopener noreferrer"
+											class="rounded-full border border-azul/40 px-4 py-1.5 text-xs font-semibold text-azul transition hover:bg-azul hover:text-white"
+										>
+											<?php echo esc_html( $rotulo ); ?>
+										</a>
+									<?php endif; ?>
+								<?php endforeach; ?>
+							</div>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>

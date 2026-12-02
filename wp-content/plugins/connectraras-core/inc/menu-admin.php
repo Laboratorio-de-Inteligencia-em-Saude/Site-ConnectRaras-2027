@@ -19,6 +19,7 @@ function crc_ordem_menu_painel( $menu_atual ) {
 		'edit.php?post_type=parceiro',
 		'edit.php?post_type=projeto',
 		'edit.php?post_type=palestrante',
+		'edit.php?post_type=sessao',
 		'edit.php?post_type=poster',
 		'separator2',
 
